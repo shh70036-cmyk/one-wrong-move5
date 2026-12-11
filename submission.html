@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ONE WRONG MOVE — Start Coding Club game challenge submission</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@500;600;700;800;900&display=block" rel="stylesheet" />
+<style>
+  /* ================================================================
+     EDIT THESE TWO PLACEHOLDERS, then run make-pdf.ps1 again:
+       [YOUR NAME]       → your name
+       [PASTE GAME LINK] → your hosted game URL (Netlify / GitHub Pages / itch.io)
+     ================================================================ */
+  @page { size: A4; margin: 0; }
+  :root {
+    --primary: #0310ff; --secondary: #6d0acb; --accent: #d317db;
+    --dark: #0a0a12; --light: #f2f2f7; --ink: #15151f; --muted: #5b5b70;
+    --grad: linear-gradient(110deg, #d317db 0%, #6d0acb 55%, #0310ff 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Montserrat", Arial, sans-serif; color: var(--ink); background: #fff; }
+  .mono { font-family: "JetBrains Mono", Consolas, monospace; }
+
+  .page {
+    width: 210mm; height: 297mm; position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+    padding: 18mm 17mm 16mm;
+    background: #fff;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page.dark { background: var(--dark); color: var(--light); }
+
+  /* page chrome */
+  .bar { position: absolute; left: 0; top: 0; width: 100%; height: 3.2mm; background: var(--grad); }
+  .foot {
+    position: absolute; left: 17mm; right: 17mm; bottom: 9mm;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "JetBrains Mono", monospace; font-size: 7.5pt; color: #8a8aa0;
+  }
+  .foot img { height: 6mm; }
+  .dark .foot { color: #8f8fb0; }
+
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.2px; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 8.5pt; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 2mm; }
+  h2 { font-size: 21pt; margin-bottom: 4mm; }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm; }
+  p, li { font-size: 9.6pt; line-height: 1.55; }
+  p + p { margin-top: 2.4mm; }
+  ul { padding-left: 5mm; }
+  li + li { margin-top: 1.2mm; }
+  strong { font-weight: 700; }
+  .lead { font-size: 11pt; line-height: 1.55; color: #2a2a3a; }
+  .hl { color: var(--accent); font-weight: 700; }
+  .blue { color: var(--primary); font-weight: 700; }
+  code, .code { font-family: "JetBrains Mono", monospace; font-size: 8.6pt; background: #efeff6; padding: 0.3mm 1.2mm; border-radius: 1mm; }
+
+  /* ---------- cover ---------- */
+  .cover { padding: 0; }
+  .cover .hero { position: absolute; inset: 0 0 auto 0; height: 150mm; }
+  .cover .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 85% 50%; }
+  .cover .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,18,0.15) 0%, rgba(10,10,18,0.35) 55%, var(--dark) 100%); }
+  .cover .logo { position: absolute; top: 14mm; left: 17mm; height: 15mm; z-index: 2; }
+  .cover .body { position: absolute; left: 17mm; right: 17mm; top: 128mm; z-index: 2; }
+  .cover .title { font-size: 46pt; font-weight: 900; line-height: 0.95; letter-spacing: -1.5px; color: #fff; text-shadow: 0 0 18px rgba(211,23,219,0.45); }
+  .cover .tag { margin-top: 4mm; font-size: 10.5pt; color: #b9b2ff; }
+  .cover .desc { margin-top: 6mm; font-size: 11pt; line-height: 1.6; color: #e6e6f2; max-width: 165mm; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 8mm; }
+  .fact { border: 0.3mm solid rgba(255,255,255,0.14); border-top: 1mm solid var(--accent); padding: 3mm 3.5mm; background: rgba(255,255,255,0.03); }
+  .fact b { display: block; font-size: 18pt; font-weight: 900; color: #fff; }
+  .fact span { font-family: "JetBrains Mono", monospace; font-size: 7.5pt; color: #b9b2ff; }
+  .meta { margin-top: 8mm; display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; font-size: 9pt; color: #cfcfe0; }
+  .meta div span { display: block; font-family: "JetBrains Mono", monospace; font-size: 7.5pt; color: #8f8fb0; margin-bottom: 0.6mm; }
+  .linkbox { margin-top: 6mm; padding: 3.5mm 4.5mm; background: var(--primary); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 10.5pt; font-weight: 700; display: flex; justify-content: space-between; }
+  .linkbox small { font-weight: 500; opacity: 0.8; }
+
+  /* ---------- figures ---------- */
+  .shot { position: relative; border-radius: 1.6mm; overflow: hidden; background: #000; }
+  .shot img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .cap { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--muted); margin-top: 1.4mm; line-height: 1.4; }
+  .dark .cap { color: #a8a8c4; }
+  .stages { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 5mm; margin-top: 4mm; }
+  .stages .shot img { aspect-ratio: 16 / 7.9; }
+  .stage .num { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--accent); letter-spacing: 1px; margin-top: 1.6mm; }
+  .stage .nm { font-weight: 800; font-size: 10pt; }
+  .stage .tx { font-size: 8.2pt; color: var(--muted); line-height: 1.4; }
+
+  /* ---------- tables / cards ---------- */
+  table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+  th, td { text-align: left; font-size: 8.8pt; padding: 1.9mm 2.4mm; border-bottom: 0.25mm solid #e2e2ec; vertical-align: top; line-height: 1.45; }
+  th { font-family: "JetBrains Mono", monospace; font-size: 7.6pt; color: var(--muted); font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  .keys td:first-child { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--primary); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .card { border: 0.3mm solid #e2e2ec; border-left: 1.2mm solid var(--primary); padding: 3.2mm 4mm; margin-top: 3mm; }
+  .card.danger { border-left-color: var(--accent); }
+  .card.violet { border-left-color: var(--secondary); }
+  .card h4 { font-size: 9.8pt; font-weight: 800; margin-bottom: 1mm; }
+  .card p { font-size: 8.8pt; }
+  .swatches { display: flex; gap: 2mm; margin-top: 2.5mm; }
+  .sw { flex: 1; height: 11mm; border-radius: 1mm; display: flex; align-items: flex-end; padding: 1mm 1.5mm; font-family: "JetBrains Mono", monospace; font-size: 6.6pt; color: #fff; }
+  .timeline { margin-top: 3mm; border-left: 0.6mm solid #e2e2ec; padding-left: 5mm; }
+  .tl { position: relative; margin-bottom: 3mm; }
+  .tl::before { content: ""; position: absolute; left: -6.6mm; top: 1.3mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--grad); }
+  .tl b { font-size: 9.6pt; }
+  .tl p { font-size: 8.8pt; color: #333345; }
+  .quote { font-family: "JetBrains Mono", monospace; font-size: 8.6pt; color: var(--secondary); background: #f4f0fb; padding: 2.5mm 3.5mm; border-radius: 1mm; margin-top: 3mm; }
+  .stat { display: inline-block; font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--primary); }
+
+  /* ---------- dark last page ---------- */
+  .dark h2 { color: #fff; }
+  .dark p, .dark li { color: #dcdcec; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+  .rule { background: rgba(255,255,255,0.04); border: 0.3mm solid rgba(255,255,255,0.12); padding: 3.5mm 4mm; }
+  .rule h4 { font-size: 10pt; color: #fff; margin-bottom: 1.2mm; }
+  .rule h4 .ok { color: #6b78ff; font-family: "JetBrains Mono", monospace; margin-right: 1.5mm; }
+  .rule p { font-size: 8.4pt; line-height: 1.5; color: #cfcfe0; }
+  .gallery { display: grid; grid-template-columns: 1.55fr 1fr; gap: 4mm; margin-top: 5mm; }
+  .gallery .stack { display: grid; gap: 4mm; }
+  .final-link { margin-top: 6mm; padding: 5mm 6mm; background: var(--grad); color: #fff; }
+  .final-link .k { font-family: "JetBrains Mono", monospace; font-size: 8pt; opacity: 0.85; }
+  .final-link .u { font-family: "JetBrains Mono", monospace; font-size: 15pt; font-weight: 700; margin-top: 1mm; word-break: break-all; }
+  .final-link .n { font-size: 8.4pt; margin-top: 1.5mm; opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 — COVER ============================ -->
+<section class="page dark cover">
+  <div class="hero"><img src="img/l1-chamber.jpg" alt="Gameplay: the neon blade chamber" /></div>
+  <img class="logo" src="img/logo-white.png" alt="Start Coding Club" />
+  <div class="body">
+    <div class="kicker">Start Coding Club · Game Challenge · Individual entry</div>
+    <div class="title">ONE WRONG<br />MOVE</div>
+    <div class="tag mono">// a first-person precision run through the build pipeline</div>
+    <p class="desc">
+      You are inside the Start Coding Club <strong>build pipeline</strong> — a giant industrial machine that
+      compiles code. Sprint, jump and slide through six stages of swinging hammers, drills, presses,
+      saw blades, lasers, flame jets and a rising flood of leaked memory. One wrong move and the
+      build fails. Clear all six to <strong>ship to production</strong>.
+    </p>
+    <div class="facts">
+      <div class="fact"><b>6</b><span>stages</span></div>
+      <div class="fact"><b>14</b><span>machine types</span></div>
+      <div class="fact"><b>0</b><span>music notes</span></div>
+      <div class="fact"><b>0</b><span>characters</span></div>
+    </div>
+    <div class="meta">
+      <div><span>made by</span>[YOUR NAME]</div>
+      <div><span>platform</span>Web browser · desktop · keyboard + mouse</div>
+    </div>
+    <div class="linkbox">▶ PLAY: [PASTE GAME LINK]<small>Chrome · Edge · Firefox</small></div>
+  </div>
+</section>
+
+<!-- ============================ PAGE 2 — THE GAME ============================ -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="kicker">01 · Name & description</div>
+  <h2>ONE WRONG MOVE</h2>
+  <p class="lead">
+    A first-person precision obstacle course in the spirit of Steam platformers like
+    <em>Only Up</em> and <em>Clustertruck</em> — except every obstacle is a machine in a code factory.
+    Each level is one stage of the compiler pipeline, from <strong>“Hello World”</strong> to
+    <strong>“Production Deploy”</strong>.
+  </p>
+  <p style="margin-top:3mm">
+    Every trap follows a fixed, learnable rhythm and <span class="hl">warns you before it strikes</span> —
+    a glow, a click, a hiss. When you fail, the screen glitches and the game hands you a
+    sarcastic error (<span class="code">Segmentation fault.</span>, <span class="code">It worked on my machine.</span>)
+    before respawning you at the last <em>git commit</em> checkpoint. Each stage has gold / silver / bronze
+    times, and finishing the last one shows the screen every developer wants to see:
+    <strong>“Deployed to production. 0 errors. (for now)”</strong>
+  </p>
+
+  <div class="stages">
+    <div class="stage"><div class="shot"><img src="img/l1-hammers.jpg" /></div>
+      <div class="num">STAGE 01</div><div class="nm">Hello World</div>
+      <div class="tx">Tutorial: movement, swinging hammers, collapsing “@deprecated” floors, blades in the floor.</div></div>
+    <div class="stage"><div class="shot"><img src="img/l2-drills.jpg" /></div>
+      <div class="num">STAGE 02</div><div class="nm">The Compiler</div>
+      <div class="tx">Conveyor belts, wall &amp; floor drills, hydraulic presses that slam in a wave.</div></div>
+    <div class="stage"><div class="shot"><img src="img/l3-tower.jpg" /></div>
+      <div class="num">STAGE 03</div><div class="nm">Stack Overflow</div>
+      <div class="tx">A vertical climb up a giant call stack: falling crates, pistons, crouch-slide under drills.</div></div>
+    <div class="stage"><div class="shot"><img src="img/l4-flood.jpg" /></div>
+      <div class="num">STAGE 04</div><div class="nm">Memory Leak</div>
+      <div class="tx">A data flood rises beneath you, tiles dissolve after you step on them, saws ride rails.</div></div>
+    <div class="stage"><div class="shot"><img src="img/l5-flames.jpg" /></div>
+      <div class="num">STAGE 05</div><div class="nm">Firewall</div>
+      <div class="tx">Dark chambers of lasers, flame jets and crusher walls.</div></div>
+    <div class="stage"><div class="shot"><img src="img/l6-gate.jpg" /></div>
+      <div class="num">STAGE 06</div><div class="nm">Production Deploy</div>
+      <div class="tx">The final gauntlet with timed deploy windows, ending at a giant logo gate.</div></div>
+  </div>
+
+  <div class="foot"><span>ONE WRONG MOVE · Start Coding Club game challenge</span><img src="img/logo.png" /></div>
+</section>
+
+<!-- ============================ PAGE 3 — TOOLS & INSPIRATION ============================ -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="two">
+    <div>
+      <div class="kicker">02 · Tools I used</div>
+      <h2>Tools</h2>
+      <table>
+        <tr><th>Tool</th><th>What for</th></tr>
+        <tr><td>Claude Code</td><td>AI pair-programmer (Anthropic): planning, writing and debugging the code with me, phase by phase</td></tr>
+        <tr><td>Three.js</td><td>3D rendering in the browser (WebGL), bloom glow, tone mapping</td></tr>
+        <tr><td>Web Audio API</td><td>Every sound effect, generated live from noise — no audio files</td></tr>
+        <tr><td>JavaScript, HTML, CSS</td><td>Game logic, physics, menus and HUD (no game engine, no build step)</td></tr>
+        <tr><td>Google Fonts</td><td>Montserrat (brand headings) + JetBrains Mono (code text)</td></tr>
+        <tr><td>Club brand kit</td><td>Official Start Coding Club logo files and colours</td></tr>
+        <tr><td>Edge / Chrome</td><td>Playtesting, debugging, automated test runs</td></tr>
+        <tr><td>Static hosting</td><td>Publishing the game online so anyone can play it from a link</td></tr>
+      </table>
+
+      <h3>Controls</h3>
+      <table class="keys">
+        <tr><td>WASD + mouse</td><td>move &amp; look</td></tr>
+        <tr><td>Space</td><td>jump (hold = higher)</td></tr>
+        <tr><td>Shift</td><td>sprint</td></tr>
+        <tr><td>Shift + C</td><td>slide (stages 3–6)</td></tr>
+        <tr><td>R / Esc</td><td>respawn / pause</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="kicker">03 · Inspiration</div>
+      <h2>Inspiration</h2>
+      <p>
+        <strong>Steam precision platformers.</strong> <em>Only Up</em> for the vertical, “don't look down”
+        tension, <em>Clustertruck</em> for chaotic momentum, <em>Mirror's Edge</em> time trials for
+        first-person flow, and <em>Ghostrunner</em> for one-hit deaths with instant, no-loading respawns.
+      </p>
+      <p>
+        <strong>Life as a developer.</strong> The whole world is a joke every programmer gets: your code
+        has to survive the build pipeline. Failing feels like a failed build, checkpoints are
+        <span class="code">git commit -m 'still alive'</span>, falling too far is a
+        <span class="code">StackOverflowError</span>, and the last level is a deploy to production on a timer.
+      </p>
+      <p>
+        <strong>Neon sci-fi chambers.</strong> A reference image of a dark room with a glowing grid floor
+        and saw blades rising out of slots inspired the indoor stages. I recoloured it in the club's
+        palette so it stays on-brand.
+      </p>
+      <div class="shot" style="margin-top:4mm"><img src="img/title.jpg" /></div>
+      <div class="cap">Title screen: a slow fly-through of the machine behind the menu, in brand colours and fonts.</div>
+
+      <h3>The brand as a game language</h3>
+      <div class="swatches">
+        <div class="sw" style="background:#0310FF">#0310FF safe</div>
+        <div class="sw" style="background:#D317DB">#D317DB danger</div>
+        <div class="sw" style="background:#6D0ACB">#6D0ACB machine</div>
+        <div class="sw" style="background:#0A0A12">#0A0A12</div>
+      </div>
+      <p style="margin-top:2.5mm; font-size:8.8pt">
+        Colours are sampled from the logo and given a meaning: <span class="hl">magenta glow + hazard
+        stripes = death</span>, <span class="blue">blue = safe / checkpoint</span>. Checkpoints carry the
+        logo, every stage ends at a branded gate, and the finale is a giant logo door.
+      </p>
+    </div>
+  </div>
+  <div class="foot"><span>ONE WRONG MOVE · Start Coding Club game challenge</span><img src="img/logo.png" /></div>
+</section>
+
+<!-- ============================ PAGE 4 — THOUGHT PROCESS ============================ -->
+<section class="page">
+  <div class="bar"></div>
+  <div class="kicker">04 · Thought process</div>
+  <h2>How I came up with it — and built it</h2>
+
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">1 · I turned every rule into a feature</h3>
+      <div class="card"><h4>“First-person, no characters”</h4>
+        <p>Without enemies or a hero, the challenge has to come from the <em>world</em>. A first-person
+        obstacle course fits that, and machines can be dangerous without having a face.</p></div>
+      <div class="card danger"><h4>“No music”</h4>
+        <p>Instead of feeling empty, sound becomes <strong>gameplay</strong>: a ratchet <em>click</em> before a hammer
+        swings, a <em>hiss</em> before a press slams, a crackle before a laser fires. Every sound is built
+        from filtered noise in code, with no audio files and no oscillators, so it can't make a note.</p></div>
+      <div class="card violet"><h4>“Use the brand identity”</h4>
+        <p>I didn't want the logo to be just a sticker, so the colours became rules. Magenta = danger,
+        blue = safe. Players learn the club's palette by playing.</p></div>
+
+      <h3>2 · A theme that fits a coding club</h3>
+      <p>Start Coding Club is about code, so the world is the machine that compiles it. Each level is a
+      stage of the pipeline, deaths are failed builds, and the jokes come from real developer life.</p>
+
+      <h3>3 · Fair, not random</h3>
+      <p>The rule I set myself: <strong>every trap is deterministic and telegraphed</strong>. Timings come
+      from a fixed clock, never from randomness, so a death always feels like <em>my</em> mistake.
+      Each level follows <em>introduce → test → twist → combine</em> with 3–4 checkpoints.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">4 · Building it in five phases</h3>
+      <div class="timeline">
+        <div class="tl"><b>Foundation</b><p>Renderer, glow effects, a first-person controller with a fixed 120 Hz physics
+          step, coyote time, jump buffering and variable jump height, plus the sound engine and menus.</p></div>
+        <div class="tl"><b>Trap library + stages 1–2</b><p>14 reusable machine classes, all driven by level data files.
+          The neon chambers were added here.</p></div>
+        <div class="tl"><b>Stages 3–4</b><p>Crouch-slide, the rising data flood, dissolving floors and a vertical tower climb.</p></div>
+        <div class="tl"><b>Stages 5–6</b><p>Lasers, flames, crushers, timed deploy windows, medals, saving, and the win screen.</p></div>
+        <div class="tl"><b>Polish</b><p>Particles, dust, glitch effects, an auto graphics mode for slower laptops, and a final rules audit.</p></div>
+      </div>
+
+      <h3>5 · Testing fairness with bots</h3>
+      <p>Because the physics is deterministic, I wrote test bots that play each section from
+      <em>every possible start time</em> and measure how often a clean run exists. That found real
+      problems that I fixed:</p>
+      <ul>
+        <li>Stage 2's finale was impossible for a non-stop run (<span class="stat">0%</span>). Re-timing the presses
+          into a wave that moves with the player raised it to <span class="stat">32%</span>.</li>
+        <li>Falling crates in stage 3 dropped through the platforms above them.</li>
+        <li>Stage 4's last stretch went from <span class="stat">23%</span> to <span class="stat">62%</span> after tuning the saw timing.</li>
+        <li>A platform before a moving lift collapsed, leaving nowhere safe to wait.</li>
+        <li>Rows of flame jets were washing the whole screen out to white.</li>
+      </ul>
+      <div class="quote">// lesson: “hard” is fun only when it's readable. Every death should teach you something.</div>
+    </div>
+  </div>
+  <div class="foot"><span>ONE WRONG MOVE · Start Coding Club game challenge</span><img src="img/logo.png" /></div>
+</section>
+
+<!-- ============================ PAGE 5 — RULES & LINK ============================ -->
+<section class="page dark">
+  <div class="bar"></div>
+  <div class="kicker">05 · Challenge rules &amp; link</div>
+  <h2>Every rule, respected</h2>
+  <div class="rules">
+    <div class="rule"><h4><span class="ok">✓</span>First-person</h4>
+      <p>The camera is always the player's eyes: no body, no hands, no third-person view, no cutscenes.
+      Crouching only lowers your eye height.</p></div>
+    <div class="rule"><h4><span class="ok">✓</span>No music</h4>
+      <p>No audio files at all. Clanks, hiss, thuds, whooshes and crackle are all made live from filtered
+      noise with the Web Audio API. The code contains no oscillators, so it can't play a melody.</p></div>
+    <div class="rule"><h4><span class="ok">✓</span>No characters</h4>
+      <p>No people, creatures, robots, faces, eyes or voices. Every trap is a plain machine. Dying is a
+      stylised screen glitch, never an injury.</p></div>
+    <div class="rule"><h4><span class="ok">✓</span>Brand identity</h4>
+      <p>Official logo files, the logo's colours, the Montserrat typeface, logo checkpoints, banners in every
+      stage, branded menus, and a giant logo gate to finish.</p></div>
+  </div>
+
+  <div class="gallery">
+    <div>
+      <div class="shot"><img src="img/death.jpg" /></div>
+      <div class="cap">Death = a “build failed” glitch: RGB split, scanlines, corrupted pixels and a random dev joke.</div>
+    </div>
+    <div class="stack">
+      <div><div class="shot"><img src="img/l6-gate.jpg" /></div>
+        <div class="cap">The final deploy gate opens in brand colours.</div></div>
+      <div><div class="shot"><img src="img/win.jpg" style="object-position: 50% 46%" /></div>
+        <div class="cap">The win screen: total time, total deaths and medals.</div></div>
+    </div>
+  </div>
+
+  <div class="final-link">
+    <div class="k">06 · PLAY THE GAME</div>
+    <div class="u">[PASTE GAME LINK]</div>
+    <div class="n">Desktop browser (Chrome, Edge or Firefox) with keyboard and mouse · click Play, then click the game to capture the mouse.</div>
+  </div>
+
+  <div class="foot"><span>Made for Start Coding Club · no music · no characters · only machines</span><img src="img/logo-white.png" /></div>
+</section>
+
+</body>
+</html>
